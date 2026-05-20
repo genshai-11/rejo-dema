@@ -1,16 +1,19 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
+import { useTranslation } from 'react-i18next';
 import FadeIn from '../components/FadeIn';
 import ProductImage from '../components/ProductImage';
 import { IngredientOrbit } from '../components/VisualSystem';
 import {
   brandVisuals,
   groupSceneVisuals,
-  ingredientStories,
-  productGalleryMoments,
-  productsByName,
   scienceIngredientSceneVisuals,
 } from '../data/products';
+import {
+  useLocalizedIngredientStories,
+  useLocalizedProductGalleryMoments,
+  useLocalizedProductsByName,
+} from '../hooks/useLocalizedProduct';
 
 const ingredientSceneMap: Record<string, string> = {
   'Tranexamic Acid': scienceIngredientSceneVisuals.tranexamicAcid,
@@ -20,6 +23,10 @@ const ingredientSceneMap: Record<string, string> = {
 };
 
 export default function IngredientsPage() {
+  const { t } = useTranslation();
+  const ingredientStories = useLocalizedIngredientStories();
+  const productGalleryMoments = useLocalizedProductGalleryMoments();
+  const productsByName = useLocalizedProductsByName();
   return (
     <div className="pt-[110px] md:pt-[96px] px-5 md:px-[52px] bg-ink-light text-cream-deep min-h-screen overflow-x-hidden">
       <div className="max-w-7xl mx-auto pb-[64px] md:pb-[96px]">
@@ -27,16 +34,16 @@ export default function IngredientsPage() {
           <FadeIn>
             <div className="font-mono text-[9.5px] uppercase tracking-[3px] text-gold-bright flex items-center gap-[10px] mb-[12px]">
               <div className="w-[14px] h-[1px] bg-gold-bright"></div>
-              Science
+              {t('science.eyebrow')}
             </div>
             <h2 className="font-serif [text-wrap:balance] text-[clamp(32px,5vw,58px)] leading-[1.05] tracking-[-0.3px] text-cream-deep/90 max-w-[20ch]">
-              Precise science,<br />
-              <em className="text-gold-bright italic font-serif">made simple.</em>
+              {t('science.title1')}<br />
+              <em className="text-gold-bright italic font-serif">{t('science.title2')}</em>
             </h2>
           </FadeIn>
           <FadeIn delay={0.2}>
             <p className="text-[14.5px] md:text-[15px] text-cream-deep/40 leading-[1.75] md:leading-[1.85] max-w-[520px]">
-              Scientific innovation should feel clear at a glance, with visuals doing more of the work and copy staying easier to scan.
+              {t('science.description')}
             </p>
           </FadeIn>
         </div>
@@ -46,20 +53,20 @@ export default function IngredientsPage() {
             <div>
               <div className="font-mono text-[9px] uppercase tracking-[4px] text-gold-bright/30 mb-3 flex items-center gap-2">
                 <div className="w-1 h-1 bg-gold-bright/30 rounded-full"></div>
-                Molecular Database
+                {t('science.database')}
               </div>
               <h3 className="font-serif text-[28px] md:text-[32px] text-cream-deep/85 tracking-[-0.5px]">
-                Active Compound <em className="text-gold-bright italic">Matrix</em>
+                {t('science.matrixTitle1')} <em className="text-gold-bright italic">{t('science.matrixTitle2')}</em>
               </h3>
             </div>
             <div className="flex items-center gap-8 border-l border-cream-deep/10 pl-8 hidden md:flex">
               <div>
-                <div className="font-mono text-[7px] text-cream-deep/20 uppercase tracking-[2px] mb-1">Last Update</div>
+                <div className="font-mono text-[7px] text-cream-deep/20 uppercase tracking-[2px] mb-1">{t('science.lastUpdate')}</div>
                 <div className="font-mono text-[9px] text-gold-bright uppercase tracking-[1px]">REV.2026.04</div>
               </div>
               <div>
-                <div className="font-mono text-[7px] text-cream-deep/20 uppercase tracking-[2px] mb-1">Status</div>
-                <div className="font-mono text-[9px] text-gold-bright uppercase tracking-[1px]">Verified Grade</div>
+                <div className="font-mono text-[7px] text-cream-deep/20 uppercase tracking-[2px] mb-1">{t('science.status')}</div>
+                <div className="font-mono text-[9px] text-gold-bright uppercase tracking-[1px]">{t('science.verified')}</div>
               </div>
             </div>
           </div>
@@ -77,15 +84,15 @@ export default function IngredientsPage() {
           <div className="absolute inset-0 bg-gradient-to-b from-ink-light/90 via-ink-light/60 to-transparent md:bg-gradient-to-r md:from-ink-light/88 md:via-ink-light/52 md:to-transparent" />
           <div className="relative z-10 max-w-[520px] p-[28px] md:p-[40px]">
             <div className="font-mono text-[8.5px] uppercase tracking-[2.5px] text-gold-bright mb-[12px]">
-              Tone Correction / Brightening Logic
+              {t('science.brighteningLogic')}
             </div>
             <h3 className="font-serif [text-wrap:balance] text-[clamp(24px,3vw,38px)] text-cream-deep/92 leading-[1.05] mb-[12px] max-w-[24ch]">
-              Visible tone support,
+              {t('science.brighteningTitle1')}
               <br />
-              <em className="text-gold-bright italic">without overcomplicating the science.</em>
+              <em className="text-gold-bright italic">{t('science.brighteningTitle2')}</em>
             </h3>
             <p className="text-[13px] md:text-[13.5px] text-cream-deep/48 leading-[1.7] md:leading-[1.75] max-w-[470px]">
-              Tranexamic acid, niacinamide, glutathione, and supportive brightening blends are framed here as customer-facing benefits that register quickly.
+              {t('science.brighteningDescription')}
             </p>
           </div>
         </FadeIn>
@@ -152,7 +159,7 @@ export default function IngredientsPage() {
                         
                         {/* Technical Floating Tags */}
                         <div className="absolute -top-4 -right-4 md:-top-6 md:-right-6 bg-ink/80 backdrop-blur-md border border-cream-deep/10 p-2 md:p-3 shadow-xl">
-                          <div className="font-mono text-[6px] md:text-[7px] text-cream-deep/40 uppercase mb-1">Purity Level</div>
+                            <div className="font-mono text-[6px] md:text-[7px] text-cream-deep/40 uppercase mb-1">{t('science.purityLevel')}</div>
                           <div className={`font-serif text-[12px] md:text-[14px] ${themeColor}`}>99.8% CLINICAL</div>
                         </div>
                       </motion.div>
@@ -189,16 +196,16 @@ export default function IngredientsPage() {
                            <div>
                             <div className="font-mono text-[7px] md:text-[8px] uppercase tracking-[2px] md:tracking-[3px] text-cream-deep/30 mb-2 md:mb-3 flex items-center gap-2">
                               <div className="w-1 md:w-1.5 h-1 md:h-1.5 bg-gold-bright/40"></div>
-                              Product Capacity
+                              {t('science.productCapacity')}
                             </div>
                             <div className="font-serif text-[16px] md:text-[18px] text-cream-deep/90">{featureProduct?.capacity || 'N/A'}</div>
                           </div>
                           <div>
                             <div className="font-mono text-[7px] md:text-[8px] uppercase tracking-[2px] md:tracking-[3px] text-cream-deep/30 mb-2 md:mb-3 flex items-center gap-2">
                               <div className="w-1 md:w-1.5 h-1 md:h-1.5 bg-gold-bright/40"></div>
-                              Target Layer
+                              {t('science.targetLayer')}
                             </div>
-                            <div className="font-serif text-[16px] md:text-[18px] text-cream-deep/90">Deep Epidermis</div>
+                            <div className="font-serif text-[16px] md:text-[18px] text-cream-deep/90">{t('science.deepEpidermis')}</div>
                           </div>
                         </div>
 
@@ -207,7 +214,7 @@ export default function IngredientsPage() {
                            <div>
                             <div className="font-mono text-[7px] md:text-[8px] uppercase tracking-[2px] md:tracking-[3px] text-cream-deep/30 mb-2 md:mb-3 flex items-center gap-2">
                               <div className="w-1 md:w-1.5 h-1 md:h-1.5 bg-gold-bright/40"></div>
-                              Clinical Application
+                              {t('science.clinicalApplication')}
                             </div>
                             <div className="flex flex-wrap gap-2">
                               {featureProduct.ingredientHighlights.slice(0, 2).map(tag => (
@@ -220,7 +227,7 @@ export default function IngredientsPage() {
                           <div>
                             <div className="font-mono text-[7px] md:text-[8px] uppercase tracking-[2px] md:tracking-[3px] text-cream-deep/30 mb-2 md:mb-3 flex items-center gap-2">
                               <div className="w-1 md:w-1.5 h-1 md:h-1.5 bg-gold-bright/40"></div>
-                              System Integration
+                              {t('science.systemIntegration')}
                             </div>
                             <div className="space-y-1">
                               {storyProducts.slice(0, 2).map(p => (
@@ -259,15 +266,15 @@ export default function IngredientsPage() {
           <div className="absolute inset-0 bg-gradient-to-r from-ink-light/88 via-ink-light/52 to-transparent" />
           <div className="relative z-10 max-w-[520px] p-[26px] md:p-[40px]">
             <div className="font-mono text-[8.5px] uppercase tracking-[2.5px] text-gold-bright mb-[12px]">
-              Repair / Barrier Story
+              {t('science.repairStory')}
             </div>
             <h3 className="font-serif [text-wrap:balance] text-[clamp(24px,3vw,38px)] text-cream-deep/92 leading-[1.05] mb-[12px] max-w-[24ch]">
-              Recovery is part of the glow story,
+              {t('science.repairTitle1')}
               <br />
-              <em className="text-gold-bright italic">not a separate afterthought.</em>
+              <em className="text-gold-bright italic">{t('science.repairTitle2')}</em>
             </h3>
             <p className="text-[13.5px] text-cream-deep/48 leading-[1.75] max-w-[470px]">
-              Barrier-friendly ingredients help the range stay usable after stronger brightening or protocol-led steps, giving the brand a more complete skincare position.
+              {t('science.repairDescription')}
             </p>
           </div>
         </FadeIn>
@@ -280,10 +287,10 @@ export default function IngredientsPage() {
               className="w-full aspect-[4/3] object-contain md:object-cover"
             />
             <div className="p-[22px]">
-              <div className="font-mono text-[8px] uppercase tracking-[2px] text-gold-bright mb-[8px]">Visual Family 01</div>
-              <h3 className="font-serif [text-wrap:balance] text-[24px] text-cream-deep/92 mb-[10px] max-w-[20ch]">Tone Correction</h3>
+              <div className="font-mono text-[8px] uppercase tracking-[2px] text-gold-bright mb-[8px]">{t('science.visualFamily')} 01</div>
+              <h3 className="font-serif [text-wrap:balance] text-[24px] text-cream-deep/92 mb-[10px] max-w-[20ch]">{t('products.toneCorrection')}</h3>
               <p className="text-[12.8px] text-cream-deep/45 leading-[1.75]">
-                Serum and brightening finishes now read as one connected system instead of isolated SKUs.
+                {t('science.toneFamilyDescription')}
               </p>
             </div>
           </FadeIn>
@@ -294,10 +301,10 @@ export default function IngredientsPage() {
               className="w-full aspect-[4/3] object-contain md:object-cover"
             />
             <div className="p-[22px]">
-              <div className="font-mono text-[8px] uppercase tracking-[2px] text-gold-bright mb-[8px]">Visual Family 02</div>
-              <h3 className="font-serif [text-wrap:balance] text-[24px] text-cream-deep/92 mb-[10px] max-w-[20ch]">Recovery Family</h3>
+              <div className="font-mono text-[8px] uppercase tracking-[2px] text-gold-bright mb-[8px]">{t('science.visualFamily')} 02</div>
+              <h3 className="font-serif [text-wrap:balance] text-[24px] text-cream-deep/92 mb-[10px] max-w-[20ch]">{t('science.recoveryFamilyTitle')}</h3>
               <p className="text-[12.8px] text-cream-deep/45 leading-[1.75]">
-                Repair and comfort products now read as a broader recovery system instead of one isolated ingredient cluster.
+                {t('science.recoveryFamilyDescription')}
               </p>
             </div>
           </FadeIn>
@@ -318,7 +325,7 @@ export default function IngredientsPage() {
               </div>
               <div className="p-[22px]">
                 <div className="font-mono text-[8px] uppercase tracking-[2px] text-gold-bright mb-[8px]">
-                  Ingredient Family {String(index + 1).padStart(2, '0')}
+                  {t('science.ingredientFamily')} {String(index + 1).padStart(2, '0')}
                 </div>
                 <h3 className="font-serif [text-wrap:balance] text-[24px] text-cream-deep/92 mb-[10px] max-w-[20ch]">{moment.title}</h3>
                 <p className="text-[12.8px] text-cream-deep/45 leading-[1.75]">{moment.body}</p>
@@ -348,7 +355,7 @@ export default function IngredientsPage() {
               <p className="text-[13.5px] text-cream-deep/45 leading-[1.8] mb-[28px] max-w-[280px]">{story.body}</p>
               
               <div className="space-y-[12px] pt-[24px] border-t border-cream-deep/5">
-                <div className="font-mono text-[8px] uppercase tracking-[2px] text-cream-deep/20">Featured In</div>
+                <div className="font-mono text-[8px] uppercase tracking-[2px] text-cream-deep/20">{t('science.featuredIn')}</div>
                 {story.foundIn.map((name) => {
                   const product = productsByName[name];
                   return (

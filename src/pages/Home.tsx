@@ -2,10 +2,11 @@ import { Link } from 'react-router-dom';
 import { Activity, Droplets, FlaskConical, Shield, Sparkles, ArrowRight } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import FadeIn from '../components/FadeIn';
 import Hero from '../components/Hero';
-import ProductImage from '../components/ProductImage';
 import { brandVisuals, familyCards, groupSceneVisuals, launchProducts, orderedProducts, productsByName, systemSteps } from '../data/products';
+import { useLocalizedFamilyCards, useLocalizedProducts, useLocalizedProductsByName, useLocalizedSystemSteps } from '../hooks/useLocalizedProduct';
 
 const familyIcons = [Sparkles, Droplets, FlaskConical];
 
@@ -14,7 +15,12 @@ function getFamilyIcon(index: number) {
 }
 
 export default function Home() {
+  const { t } = useTranslation();
   const launchRef = useRef(null);
+  const localizedFamilyCards = useLocalizedFamilyCards();
+  const localizedLaunchProducts = useLocalizedProducts(launchProducts);
+  const localizedProductsByName = useLocalizedProductsByName();
+  const localizedSystemSteps = useLocalizedSystemSteps();
   const { scrollYProgress: launchProgress } = useScroll({
     target: launchRef,
     offset: ["start end", "end start"]
@@ -36,24 +42,22 @@ export default function Home() {
             <FadeIn>
               <div className="font-mono text-[9px] uppercase tracking-[4px] text-gold flex items-center gap-[12px] mb-[16px]">
                 <div className="w-[20px] h-[1px] bg-gold"></div>
-                01. Clinical Range
+                01. {t('home.clinicalRange')}
               </div>
               <h2 className="font-serif text-[clamp(36px,5vw,62px)] leading-[0.95] tracking-[-1.5px] text-ink mb-[24px]">
-                Beyond a single <br />
-                glow moment.<br />
-                <em className="text-gold italic font-serif">A routine system.</em>
+                {t('home.title1')} <br />
+                {t('home.title2')}<br />
+                <em className="text-gold italic font-serif">{t('home.title3')}</em>
               </h2>
             </FadeIn>
             <FadeIn delay={0.2}>
               <div className="relative pt-[20px]">
                 <div className="absolute top-0 left-0 w-[40px] h-[1px] bg-gold/30"></div>
                 <p className="text-[16px] text-ink/60 leading-[1.85] max-w-[580px]">
-                  Rejo Derma brings {orderedProducts.length} Korean skincare formulas into one clear narrative:
-                  visible glow, barrier-aware recovery, and daily protection that feels intentional. 
-                  Every product has a role; every role supports the glow.
+                  {t('home.description', { count: orderedProducts.length })}
                 </p>
                 <Link to="/about" className="inline-flex items-center gap-2 mt-8 font-mono text-[9px] uppercase tracking-[2px] text-gold hover:text-ink transition-colors group">
-                  Our Formulation Logic
+                  {t('home.formulationLogic')}
                   <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
@@ -61,7 +65,7 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-[2px] bg-ink/5 border border-ink/5 shadow-sm">
-            {familyCards.map((family, index) => {
+            {localizedFamilyCards.map((family, index) => {
               const Icon = getFamilyIcon(index);
 
               return (
@@ -81,7 +85,7 @@ export default function Home() {
                   
                   <div className="space-y-[10px]">
                     {family.products.map((name) => {
-                      const product = productsByName[name];
+                      const product = localizedProductsByName[name];
                       return (
                         <Link key={name} to={`/products/${product.slug}`} className="flex items-center justify-between border-t border-ink/5 py-[12px] group/item">
                           <span className="text-[13px] text-ink/80 group-hover/item:text-gold transition-colors">{product.displayName}</span>
@@ -106,18 +110,17 @@ export default function Home() {
             <FadeIn className="order-1 flex flex-col justify-center">
               <div className="font-mono text-[9.5px] uppercase tracking-[4px] text-gold flex items-center gap-[12px] mb-[20px]">
                 <div className="w-[20px] h-[1px] bg-gold"></div>
-                02. Launch Priority
+                02. {t('home.launchPriority')}
               </div>
               <h2 className="font-serif text-[clamp(36px,5vw,64px)] leading-[0.98] tracking-[-1.5px] text-cream-deep mb-[28px]">
-                Two visible <br /> glow icons.<br />
-                <em className="text-gold italic font-serif">Full range depth.</em>
+                {t('home.launchTitle1')} <br /> {t('home.launchTitle2')}<br />
+                <em className="text-gold italic font-serif">{t('home.launchTitle3')}</em>
               </h2>
               <p className="text-[15.5px] text-cream-deep/60 leading-[1.9] mb-[48px] max-w-[520px]">
-                Lumiglow Premium Hydrogel Mask and Intensive Soothing Mask create the first emotional pull.
-                The rest of the range turns that first impression into a complete brightening story.
+                {t('home.launchDescription')}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-[20px]">
-                {launchProducts.map((product, idx) => (
+                {localizedLaunchProducts.map((product, idx) => (
                   <Link key={product.slug} to={`/products/${product.slug}`} className="block">
                     <motion.div 
                       initial={{ opacity: 0, x: -20 }}
@@ -147,7 +150,7 @@ export default function Home() {
                   className="w-full aspect-[4/3] object-contain object-center border-b border-white/5 hover:scale-105 transition-transform duration-700"
                 />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-[1px] bg-white/5">
-                  {launchProducts.map((product) => (
+                  {localizedLaunchProducts.map((product) => (
                     <Link key={product.slug} to={`/products/${product.slug}`} className="block p-[24px] bg-ink-light group hover:bg-gold-soft/5 transition-colors">
                       <div className="font-mono text-[8.5px] uppercase tracking-[3px] text-gold-bright mb-[10px] opacity-60 group-hover:opacity-100">
                         {product.tagline}
@@ -179,19 +182,18 @@ export default function Home() {
             <div className="relative z-10 max-w-[580px] p-8 sm:p-[40px] md:p-[80px] h-full flex flex-col justify-center">
               <div className="font-mono text-[9px] uppercase tracking-[4px] text-gold flex items-center gap-[12px] mb-[20px]">
                 <div className="w-[20px] h-[1px] bg-gold"></div>
-                03. Brand Atmosphere
+                03. {t('home.brandAtmosphere')}
               </div>
               <h2 className="font-serif text-[clamp(32px,4.5vw,56px)] leading-[0.98] tracking-[-1.5px] text-ink mb-[24px]">
-                Launch attention <br /> in the front.
+                {t('home.atmosphereTitle1')} <br /> {t('home.atmosphereTitle2')}
                 <br />
-                <em className="text-gold italic font-serif">Routine depth behind.</em>
+                <em className="text-gold italic font-serif">{t('home.atmosphereTitle3')}</em>
               </h2>
               <p className="text-[15.5px] text-ink/60 leading-[1.9] mb-[40px] max-w-[480px]">
-                The masks draw the eye first. The wider range keeps the brand credible, repeatable,
-                and easier to recommend across brightening, comfort, and protection.
+                {t('home.atmosphereDescription')}
               </p>
               <div className="flex flex-wrap gap-[12px]">
-                {['Glow-led retail', 'Barrier-aware', 'Clinic-adjacent'].map((item) => (
+                {(t('home.tags', { returnObjects: true }) as string[]).map((item) => (
                   <span
                     key={item}
                     className="border border-gold/20 bg-white/80 backdrop-blur-sm px-[16px] py-[10px] font-mono text-[8.5px] uppercase tracking-[2px] text-gold shadow-sm"
@@ -211,26 +213,25 @@ export default function Home() {
             <FadeIn>
               <div className="font-mono text-[9.5px] uppercase tracking-[4px] text-gold flex items-center gap-[12px] mb-[20px]">
                 <div className="w-[20px] h-[1px] bg-gold"></div>
-                04. Routine View
+                04. {t('home.routineView')}
               </div>
               <h2 className="font-serif text-[clamp(36px,5vw,62px)] leading-[0.95] tracking-[-1.5px] text-ink">
-                Better routines start with<br />
-                <em className="text-gold italic">clear product roles.</em>
+                {t('home.routineTitle1')}<br />
+                <em className="text-gold italic">{t('home.routineTitle2')}</em>
               </h2>
             </FadeIn>
             <FadeIn delay={0.2}>
               <div className="relative pt-[20px]">
                 <div className="absolute top-0 left-0 w-[40px] h-[1px] bg-gold/30"></div>
                 <p className="text-[16px] text-ink/50 leading-[1.85] max-w-[520px]">
-                  Clear roles make the range feel easier to shop, easier to explain, and easier to use.
-                  The system below turns technical formulas into a routine customers can follow with confidence.
+                  {t('home.routineDescription')}
                 </p>
               </div>
             </FadeIn>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-[24px]">
-            {systemSteps.map((step, index) => (
+            {localizedSystemSteps.map((step, index) => (
               <FadeIn
                 key={step.step}
                 delay={index * 0.08}
@@ -247,7 +248,7 @@ export default function Home() {
                 
                 <div className="space-y-[12px]">
                   {step.products.map((name) => {
-                    const product = productsByName[name];
+                    const product = localizedProductsByName[name];
                     return (
                       <Link key={name} to={`/products/${product.slug}`} className="block border-t border-ink/5 pt-[12px] group/item">
                         <div className="text-[13px] text-ink/80 group-hover/item:text-gold transition-colors">{product.displayName}</div>
@@ -288,24 +289,25 @@ export default function Home() {
                   <div className="font-mono text-[10px] uppercase tracking-[4px] text-gold flex items-center gap-[12px] mb-[20px]">
                     <div className="w-[20px] h-[1px] bg-gold"></div>
                     05. Visual Language
+                    
                   </div>
                   <h2 className="font-serif text-[clamp(32px,3vw,42px)] leading-[1] tracking-[-1px] text-cream-deep">
-                    Glow that attracts.<br />
-                    <em className="text-gold italic font-serif">Recovery that balances.</em>
+                    {t('home.visualTitle1')}<br />
+                    <em className="text-gold italic font-serif">{t('home.visualTitle2')}</em>
                   </h2>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 md:gap-6">
                   {[
-                    { icon: Sparkles, label: 'Glow-first' },
-                    { icon: Shield, label: 'Barrier support' },
-                    { icon: Droplets, label: 'Daily comfort' },
-                    { icon: FlaskConical, label: 'Clinical polish' },
-                  ].map((item, idx) => {
-                    const Icon = item.icon;
+                    Sparkles,
+                    Shield,
+                    Droplets,
+                    FlaskConical,
+                  ].map((Icon, idx) => {
+                    const label = (t('home.visualBadges', { returnObjects: true }) as string[])[idx];
                     return (
                       <motion.div
-                        key={item.label}
+                        key={label}
                         initial={{ opacity: 0, y: 10 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 * idx }}
@@ -313,7 +315,7 @@ export default function Home() {
                       >
                         <Icon size={18} strokeWidth={1} className="mb-4 text-gold-bright" />
                         <div className="font-mono text-[8px] uppercase tracking-[2px] text-cream-deep/50 md:text-[9px]">
-                          {item.label}
+                          {label}
                         </div>
                       </motion.div>
                     );
@@ -323,8 +325,7 @@ export default function Home() {
 
               <div className="mt-12 pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
                 <p className="text-[15px] text-cream-deep/50 leading-[1.8] max-w-[520px]">
-                  Rejo Derma is designed to feel immediate on the shelf and coherent in use.
-                  The masks bring the glow moment. The wider routine keeps tone care, recovery, and protection connected.
+                  {t('home.visualDescription')}
                 </p>
                 <div className="flex flex-col sm:flex-row gap-[20px] w-full sm:w-auto">
                   <Link
@@ -332,7 +333,7 @@ export default function Home() {
                     className="group relative inline-flex items-center justify-center font-mono text-[10px] uppercase tracking-[3px] px-[40px] py-[20px] bg-white text-ink overflow-hidden transition-all duration-500 hover:text-white"
                   >
                     <span className="absolute inset-0 bg-gold translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></span>
-                    <span className="relative z-10">View Products</span>
+                    <span className="relative z-10">{t('home.viewProducts')}</span>
                   </Link>
                 </div>
               </div>

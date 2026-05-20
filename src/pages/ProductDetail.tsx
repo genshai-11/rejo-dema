@@ -2,11 +2,14 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { useRef } from 'react';
 import { ArrowRight, ChevronRight, Microscope, ShieldCheck, Zap } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import FadeIn from '../components/FadeIn';
 import ProductImage from '../components/ProductImage';
 import { orderedProducts, productsBySlug } from '../data/products';
+import { useLocalizedProduct, useLocalizedProducts } from '../hooks/useLocalizedProduct';
 
 export default function ProductDetailPage() {
+  const { t } = useTranslation();
   const { slug } = useParams<{ slug: string }>();
   const containerRef = useRef(null);
   const heroRef = useRef(null);
@@ -23,13 +26,15 @@ export default function ProductDetailPage() {
     return <Navigate to="/products" replace />;
   }
 
-  const product = productsBySlug[slug];
-  const relatedProducts = orderedProducts
+  const baseProduct = productsBySlug[slug];
+  const product = useLocalizedProduct(baseProduct);
+  const relatedProducts = useLocalizedProducts(orderedProducts
     .filter((entry) => entry.slug !== product.slug && entry.category === product.category)
-    .slice(0, 3);
-  const ingredientList = product.fullIngredients
-    ? product.fullIngredients.split(',').map((ingredient) => ingredient.trim()).filter(Boolean)
-    : [];
+    .slice(0, 3));
+  const mainIngredients = product.mainIngredients
+    .split(/[;&]/)
+    .map((ingredient) => ingredient.trim())
+    .filter(Boolean);
   const detailScenePath = product.detailScenePath ?? product.sceneHeroPath ?? product.assetPath;
   const sceneFitClass = product.sceneFit === 'cover' ? 'object-cover' : 'object-contain';
 
@@ -43,7 +48,7 @@ export default function ProductDetailPage() {
             className="inline-flex items-center gap-[12px] font-mono text-[9px] uppercase tracking-[3px] text-ink/40 hover:text-gold transition-all group/back"
           >
             <span className="w-[20px] h-[1px] bg-ink/10 group-hover/back:w-[30px] group-hover/back:bg-gold transition-all"></span>
-            Catalog Archive
+            {t('common.catalogArchive')}
           </Link>
           <div className="absolute bottom-0 left-0 w-full h-[1px] bg-ink/5"></div>
         </div>
@@ -159,7 +164,7 @@ export default function ProductDetailPage() {
                 className="border border-ink/5 bg-white p-[24px] md:p-[32px] mb-[32px] relative overflow-hidden group shadow-sm"
               >
                 <div className="absolute top-0 right-0 p-6 md:p-8 font-mono text-[9px] text-ink/5">SYSTEM.GUIDE</div>
-                <div className="font-mono text-[8.5px] md:text-[9px] uppercase tracking-[3px] text-gold mb-[16px]">Usage Protocol</div>
+                <div className="font-mono text-[8.5px] md:text-[9px] uppercase tracking-[3px] text-gold mb-[16px]">{t('productDetail.usageProtocol')}</div>
                 <div className="space-y-[12px] md:space-y-[14px]">
                   {product.usageNotes.map((note, idx) => (
                     <div key={note} className="flex gap-3 md:gap-4">
@@ -174,12 +179,12 @@ export default function ProductDetailPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-[16px]">
                 <div className="border border-ink/5 bg-gold-soft/30 p-[20px] md:p-[24px] group">
-                  <div className="font-mono text-[8.5px] uppercase tracking-[3px] text-ink/30 mb-[10px]">Dossier Code</div>
+                  <div className="font-mono text-[8.5px] uppercase tracking-[3px] text-ink/30 mb-[10px]">{t('productDetail.dossierCode')}</div>
                   <div className="font-serif text-[15px] md:text-[16px] leading-[1.5] text-ink/80 group-hover:text-gold transition-colors">{product.exactName}</div>
                 </div>
                 <div className="border border-ink/5 bg-cream-dark p-[20px] md:p-[24px] group">
-                  <div className="font-mono text-[8.5px] uppercase tracking-[3px] text-ink/30 mb-[10px]">Routine Logic</div>
-                  <div className="text-[13px] md:text-[13.5px] leading-[1.6] md:leading-[1.7] text-ink/60 group-hover:text-ink transition-colors">Strategic role in the <span className="text-gold italic font-serif">{product.systemRole}</span> phase.</div>
+                  <div className="font-mono text-[8.5px] uppercase tracking-[3px] text-ink/30 mb-[10px]">{t('common.routineLogic')}</div>
+                  <div className="text-[13px] md:text-[13.5px] leading-[1.6] md:leading-[1.7] text-ink/60 group-hover:text-ink transition-colors">{t('productDetail.positioningText', { category: product.category, role: product.systemRole })}</div>
                 </div>
               </div>
             </div>
@@ -193,27 +198,37 @@ export default function ProductDetailPage() {
             <div className="absolute -top-10 -right-10 font-serif text-[200px] text-ink/[0.02] pointer-events-none group-hover:scale-110 transition-transform duration-1000">ING</div>
             
             <div className="relative z-10">
-              <div className="font-mono text-[9.5px] uppercase tracking-[4px] text-gold mb-[16px]">02. Molecular Scope</div>
+              <div className="font-mono text-[9.5px] uppercase tracking-[4px] text-gold mb-[16px]">02. {t('productDetail.molecularScope')}</div>
               <h2 className="font-serif text-[clamp(28px,4vw,42px)] leading-[0.95] text-ink mb-[32px] tracking-[-1.5px] uppercase">
-                Complete <br />
-                <em className="text-gold italic font-serif">Formula list.</em>
+                Main <br />
+                <em className="text-gold italic font-serif">Ingredients.</em>
               </h2>
               
-              {ingredientList.length ? (
-                <div className="flex flex-wrap gap-[10px]">
-                  {ingredientList.map((ingredient, idx) => (
-                    <motion.span
-                      key={ingredient}
-                      initial={{ opacity: 0, scale: 0.95 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: idx * 0.02 }}
-                      viewport={{ once: true }}
-                      whileHover={{ scale: 1.05, borderColor: 'rgba(212, 175, 55, 0.4)', color: '#000' }}
-                      className="px-[12px] py-[8px] text-[12px] leading-[1.5] border border-ink/8 bg-cream/50 text-ink/60 transition-all cursor-default"
-                    >
-                      {ingredient}
-                    </motion.span>
-                  ))}
+              {mainIngredients.length ? (
+                <div>
+                  <p className="text-[14px] text-ink/60 leading-[1.8] mb-[24px]">
+                    {product.molecularScope}
+                  </p>
+                  <div className="space-y-[12px]">
+                    {mainIngredients.map((ingredient, idx) => (
+                      <motion.div
+                        key={ingredient}
+                        initial={{ opacity: 0, y: 14 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ delay: idx * 0.04 }}
+                        viewport={{ once: true }}
+                        className="border border-ink/8 bg-cream/50 px-[16px] py-[14px]"
+                      >
+                        <div className="font-mono text-[9px] uppercase tracking-[3px] text-ink/30 mb-[8px]">
+                          {t('productDetail.active')} 0{idx + 1}
+                        </div>
+                        <div className="text-[14px] text-ink leading-[1.5] mb-[4px]">{ingredient}</div>
+                        <div className="text-[13px] text-ink/58 leading-[1.7]">
+                          {product.ingredientFunctions[idx] ?? ''}
+                        </div>
+                      </motion.div>
+                    ))}
+                  </div>
                 </div>
               ) : (
                 <p className="text-[14.5px] text-ink/50 leading-[1.9] italic border-l border-ink/10 pl-6">
@@ -233,13 +248,13 @@ export default function ProductDetailPage() {
                 />
               
               <div className="relative z-10">
-                <div className="font-mono text-[9.5px] uppercase tracking-[4px] text-gold-bright mb-[16px]">03. Strategy</div>
+                <div className="font-mono text-[9.5px] uppercase tracking-[4px] text-gold-bright mb-[16px]">03. {t('productDetail.strategy')}</div>
                 <h2 className="font-serif text-[clamp(28px,4vw,40px)] leading-[1] text-cream-deep mb-[24px] tracking-[-1px] uppercase">
                   Routine <br />
-                  <em className="text-gold-bright italic font-serif">Pacing.</em>
+                  <em className="text-gold-bright italic font-serif">{t('productDetail.routinePacing')}</em>
                 </h2>
                 <p className="text-[14.5px] text-cream-deep/40 leading-[1.9] mb-[32px] italic">
-                  "We value consistency over hype. Every product has a defined slot within the five-step Korean architecture."
+                  "{t('productDetail.consistencyQuote')}"
                 </p>
                 <div className="space-y-[14px]">
                   {product.ingredientHighlights.map((highlight, index) => (
@@ -264,9 +279,9 @@ export default function ProductDetailPage() {
                  <div className="absolute inset-0 bg-ink/5 opacity-0 group-hover/img:opacity-100 transition-opacity pointer-events-none" />
               </div>
               <div className="border border-ink/5 bg-white p-[32px] group hover:bg-gold-soft/10 transition-colors">
-                <div className="font-mono text-[9px] uppercase tracking-[3px] text-ink/30 mb-[12px]">Positioning</div>
+                <div className="font-mono text-[9px] uppercase tracking-[3px] text-ink/30 mb-[12px]">{t('common.positioning')}</div>
                 <p className="text-[13.5px] leading-[1.8] text-ink/60 italic">
-                  Curated for the <span className="text-ink font-serif group-hover:text-gold transition-colors">{product.category}</span> catalogue, specifically supporting the <span className="text-gold">{product.systemRole}</span> routine stage.
+                  {t('productDetail.positioningText', { category: product.category, role: product.systemRole })}
                 </p>
               </div>
             </div>
@@ -280,18 +295,18 @@ export default function ProductDetailPage() {
               <div>
                 <div className="font-mono text-[10px] uppercase tracking-[4px] text-ink/30 flex items-center gap-[12px] mb-[16px]">
                   <div className="w-[20px] h-[1px] bg-ink/10"></div>
-                  04. Continuity
+                  04. {t('productDetail.continuity')}
                 </div>
                 <h2 className="font-serif text-[clamp(32px,4.5vw,48px)] leading-[0.95] tracking-[-1.5px] text-ink uppercase">
                   Related <br />
-                  <em className="text-gold italic font-serif">Dossiers.</em>
+                  <em className="text-gold italic font-serif">{t('common.relatedDossiers')}</em>
                 </h2>
               </div>
               <Link 
                 to="/routine" 
                 className="inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[3px] text-gold hover:text-ink transition-all group"
               >
-                Explore Full Routine
+                {t('productDetail.exploreRoutine')}
                 <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
               </Link>
             </FadeIn>
@@ -322,7 +337,7 @@ export default function ProductDetailPage() {
                       <p className="text-[13.5px] text-ink/50 leading-[1.8] italic break-words">"{entry.shortDescription}"</p>
                       
                       <div className="mt-8 flex items-center gap-2 font-mono text-[9px] uppercase tracking-[2px] text-ink/30 group-hover:text-gold transition-colors">
-                         View Details
+                         {t('common.viewDetails')}
                          <ChevronRight size={12} className="group-hover:translate-x-1 transition-transform" />
                       </div>
                     </div>

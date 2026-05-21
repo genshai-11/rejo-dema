@@ -15,7 +15,7 @@ export const designSystem = {
     blushSoft: '#F0E4DE',
   },
   typography: {
-    display: 'Cormorant Garamond',
+    display: 'Cormorant Garamond / Paperlogy (Korean)',
     body: 'Jost',
     utility: 'DM Mono',
   },

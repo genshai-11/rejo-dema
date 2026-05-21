@@ -64,7 +64,7 @@ export default function Navbar() {
           </Link>
         ))}
         <div className="ml-4 pl-10 border-l border-ink/5">
-          <LanguageSwitcher />
+          <LanguageSwitcher isLight={!isScrolled && isHome} />
         </div>
       </div>
 

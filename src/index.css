@@ -1,3 +1,4 @@
+@import url("https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/subsets/Paperlogy-dynamic-subset.css");
 @import "tailwindcss";
 
 @theme {
@@ -26,6 +27,52 @@
   
   h1, h2, h3, h4 {
     @apply font-serif;
+  }
+
+  html:lang(ko) .font-serif,
+  html:lang(ko) .font-sans,
+  html:lang(ko) h1,
+  html:lang(ko) h2,
+  html:lang(ko) h3,
+  html:lang(ko) h4,
+  html:lang(ko) em.font-serif {
+    font-family: "Pretendard Variable", Pretendard, "Paperlogy", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-style: normal;
+  }
+
+  html:lang(ko) h1 {
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.02em !important;
+    margin-bottom: 0.5em !important;
+  }
+
+  html:lang(ko) h2,
+  html:lang(ko) h3 {
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    letter-spacing: -0.01em !important;
+    margin-bottom: 0.6em !important;
+  }
+
+  html:lang(ko) p {
+    line-height: 1.75 !important;
+    margin-bottom: 1.2em;
+  }
+
+  html:lang(ko) em.font-serif,
+  html:lang(ko) em,
+  html:lang(ko) .italic {
+    font-style: normal !important;
+    font-weight: 700 !important;
+    color: var(--color-gold);
+  }
+
+  html:lang(ko) body {
+    font-family: "Pretendard Variable", Pretendard, "Paperlogy", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    text-rendering: optimizeLegibility;
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
 }
 

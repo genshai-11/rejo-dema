@@ -15,7 +15,8 @@ function getFamilyIcon(index: number) {
 }
 
 export default function Home() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isKo = i18n.language === 'ko';
   const launchRef = useRef(null);
   const localizedFamilyCards = useLocalizedFamilyCards();
   const localizedLaunchProducts = useLocalizedProducts(launchProducts);
@@ -184,8 +185,10 @@ export default function Home() {
                 <div className="w-[20px] h-[1px] bg-gold"></div>
                 03. {t('home.brandAtmosphere')}
               </div>
-              <h2 className="font-serif text-[clamp(32px,4.5vw,56px)] leading-[0.98] tracking-[-1.5px] text-ink mb-[24px]">
-                {t('home.atmosphereTitle1')} <br /> {t('home.atmosphereTitle2')}
+              <h2 className={`font-serif tracking-[-1.5px] text-ink mb-[24px] ${isKo ? 'text-[clamp(22px,2.8vw,36px)] leading-[1.2]' : 'text-[clamp(32px,4.5vw,56px)] leading-[0.98]'}`}>
+                <span className={isKo ? 'whitespace-nowrap block' : undefined}>{t('home.atmosphereTitle1')}</span>
+                {!isKo && <br />}
+                <span className={isKo ? 'whitespace-nowrap block' : undefined}>{t('home.atmosphereTitle2')}</span>
                 <br />
                 <em className="text-gold italic font-serif">{t('home.atmosphereTitle3')}</em>
               </h2>

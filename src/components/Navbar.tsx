@@ -59,7 +59,7 @@ export default function Navbar() {
           <Link
             key={link.path}
             to={link.path}
-            className={`font-mono transition-all duration-300 border-b border-transparent hover:border-gold pb-0.5 ${isKo ? 'text-[12px] tracking-[0.5px]' : 'text-[10px] uppercase tracking-[2.5px]'} ${linkStyle} ${location.pathname === link.path ? 'border-gold !text-gold' : ''}`}
+            className={`font-mono font-semibold transition-all duration-300 border-b border-transparent hover:border-gold pb-0.5 ${isKo ? 'text-[12px] tracking-[0.5px]' : 'text-[10px] uppercase tracking-[2.5px]'} ${linkStyle} ${location.pathname === link.path ? 'border-gold !text-gold' : ''}`}
           >
             {link.name}
           </Link>
@@ -72,7 +72,7 @@ export default function Navbar() {
         </div>
         <Link
           to="/contact"
-          className={`hidden md:block font-mono px-6 py-2.5 border ${isKo ? 'text-[12px] tracking-[0.5px]' : 'text-[10px] uppercase tracking-[2px]'} ${btnStyle}`}
+          className={`hidden md:block font-mono font-semibold px-6 py-2.5 border ${isKo ? 'text-[12px] tracking-[0.5px]' : 'text-[10px] uppercase tracking-[2px]'} ${btnStyle}`}
         >
           {t('nav.contact')}
         </Link>

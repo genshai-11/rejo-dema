@@ -7,7 +7,8 @@ import { brandVisuals, launchProducts, orderedProducts } from '../data/products'
 import { useLocalizedProducts } from '../hooks/useLocalizedProduct';
 
 export default function Hero() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isKo = i18n.language === 'ko';
   const localizedLaunchProducts = useLocalizedProducts(launchProducts);
   const localizedOrderedProducts = useLocalizedProducts(orderedProducts);
 
@@ -35,7 +36,7 @@ export default function Hero() {
               className="flex items-center gap-[14px] mb-[28px]"
             >
               <div className="w-[28px] h-[1px] bg-gold-bright shrink-0"></div>
-              <span className="font-mono text-[9.5px] uppercase tracking-[4px] text-gold-bright">
+              <span className={`font-mono text-[9.5px] uppercase text-gold-bright ${isKo ? 'tracking-[1px]' : 'tracking-[4px]'}`}>
                 {t('hero.eyebrow')}
               </span>
             </motion.div>

@@ -63,15 +63,12 @@ export default function Navbar() {
             {link.name}
           </Link>
         ))}
-        <div className="ml-4 pl-10 border-l border-ink/5">
-          <LanguageSwitcher isLight={!isScrolled && isHome} />
-        </div>
       </div>
 
       <div className="flex items-center gap-4 md:gap-6 relative z-[10000]">
-        <span className={`hidden lg:block font-mono text-[9px] uppercase tracking-[2px] border-l border-current pl-6 transition-colors duration-300 ${tagStyle}`}>
-          {t('common.madeInKoreaTag')}
-        </span>
+        <div className="hidden md:block">
+          <LanguageSwitcher isLight={!isScrolled && isHome} />
+        </div>
         <Link
           to="/contact"
           className={`hidden md:block font-mono text-[10px] uppercase tracking-[2px] px-6 py-2.5 border ${btnStyle}`}

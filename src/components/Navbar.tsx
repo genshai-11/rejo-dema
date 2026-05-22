@@ -6,7 +6,8 @@ import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from './LanguageSwitcher';
 
 export default function Navbar() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isKo = i18n.language === 'ko';
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
@@ -58,7 +59,7 @@ export default function Navbar() {
           <Link
             key={link.path}
             to={link.path}
-            className={`font-mono text-[10px] uppercase tracking-[2.5px] transition-all duration-300 border-b border-transparent hover:border-gold pb-0.5 ${linkStyle} ${location.pathname === link.path ? 'border-gold !text-gold' : ''}`}
+            className={`font-mono transition-all duration-300 border-b border-transparent hover:border-gold pb-0.5 ${isKo ? 'text-[12px] tracking-[0.5px]' : 'text-[10px] uppercase tracking-[2.5px]'} ${linkStyle} ${location.pathname === link.path ? 'border-gold !text-gold' : ''}`}
           >
             {link.name}
           </Link>
@@ -71,7 +72,7 @@ export default function Navbar() {
         </div>
         <Link
           to="/contact"
-          className={`hidden md:block font-mono text-[10px] uppercase tracking-[2px] px-6 py-2.5 border ${btnStyle}`}
+          className={`hidden md:block font-mono px-6 py-2.5 border ${isKo ? 'text-[12px] tracking-[0.5px]' : 'text-[10px] uppercase tracking-[2px]'} ${btnStyle}`}
         >
           {t('nav.contact')}
         </Link>

@@ -7,7 +7,6 @@ export default function Ticker() {
     '16 Product Clinical Range',
     launchProducts[0]?.displayName ?? 'Recovery Mask',
     'Precision Skin. Pure Science.',
-    'Made in Korea',
     `${orderedProducts.length} Products / One Routine`,
   ];
 

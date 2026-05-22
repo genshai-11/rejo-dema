@@ -21,7 +21,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   }, [i18n, i18n.language, i18n.resolvedLanguage]);
 
   return (
-    <div className="min-h-screen bg-cream flex flex-col selection:bg-gold-soft selection:text-ink">
+    <div className="min-h-screen bg-cream flex flex-col selection:bg-gold-soft selection:text-ink overflow-x-hidden">
       <Navbar />
       <div className="flex-1">
         {children}

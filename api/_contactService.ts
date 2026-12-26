@@ -1,5 +1,5 @@
 import { Resend } from 'resend';
-import { contactNotificationConfig } from '../contact.config';
+import { contactNotificationConfig } from '../contact.config.js';
 
 export interface ContactPayload {
   clinic: string;

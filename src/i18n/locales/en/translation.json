@@ -222,6 +222,9 @@
     "formDescription": "For clinics, distributors, and professional beauty partners, submit your details for a product range conversation with the Rejo Derma team.",
     "successTitle": "Inquiry Received",
     "successBody": "The Rejo Derma team will review your inquiry and respond as soon as possible.",
+    "errorTitle": "Unable to Send Inquiry",
+    "errorBody": "We could not submit your inquiry right now. Please try again shortly.",
+    "validationError": "Please complete all required fields with a valid email address.",
     "fields": {
       "clinic": "Clinic/Practice Name",
       "name": "Contact Name",

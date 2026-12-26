@@ -2,14 +2,72 @@ import { type FormEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import FadeIn from '../components/FadeIn';
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export default function ContactPage() {
   const { t } = useTranslation();
-  const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
+  const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [clinic, setClinic] = useState('');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
 
-  const handleSubmit = (e: FormEvent) => {
+  const clearErrorOnEdit = () => {
+    if (formStatus === 'error') {
+      setFormStatus('idle');
+      setErrorMessage(null);
+    }
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (formStatus === 'submitting') {
+      return;
+    }
+
+    const trimmedClinic = clinic.trim();
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+
+    if (!trimmedClinic || !trimmedName || !trimmedEmail || !trimmedMessage || !EMAIL_REGEX.test(trimmedEmail)) {
+      setFormStatus('error');
+      setErrorMessage(t('contact.validationError'));
+      return;
+    }
+
     setFormStatus('submitting');
-    setTimeout(() => setFormStatus('success'), 1500);
+    setErrorMessage(null);
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ clinic, name, email, message }),
+      });
+
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        setFormStatus('error');
+        setErrorMessage(
+          data && typeof data.error === 'string' && data.error
+            ? data.error
+            : t('contact.errorBody'),
+        );
+        return;
+      }
+
+      setFormStatus('success');
+      setErrorMessage(null);
+      setClinic('');
+      setName('');
+      setEmail('');
+      setMessage('');
+    } catch {
+      setFormStatus('error');
+      setErrorMessage(t('contact.errorBody'));
+    }
   };
 
   return (
@@ -50,25 +108,80 @@ export default function ContactPage() {
                   <p className="text-[13px] text-ink/60">{t('contact.successBody')}</p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="flex flex-col gap-[20px]">
+                <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-[20px]">
                   <div>
-                    <label className="block font-mono text-[9px] uppercase tracking-[2px] text-ink/50 mb-[8px]">{t('contact.fields.clinic')}</label>
-                    <input required type="text" className="w-full bg-white border border-ink/10 p-[12px] text-[14px] font-sans text-ink focus:outline-none focus:border-gold transition-colors" />
+                    <label htmlFor="contact-clinic" className="block font-mono text-[9px] uppercase tracking-[2px] text-ink/50 mb-[8px]">{t('contact.fields.clinic')}</label>
+                    <input
+                      id="contact-clinic"
+                      name="clinic"
+                      required
+                      type="text"
+                      value={clinic}
+                      onChange={(e) => {
+                        setClinic(e.target.value);
+                        clearErrorOnEdit();
+                      }}
+                      className="w-full bg-white border border-ink/10 p-[12px] text-[14px] font-sans text-ink focus:outline-none focus:border-gold transition-colors"
+                    />
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-[20px]">
                     <div>
-                      <label className="block font-mono text-[9px] uppercase tracking-[2px] text-ink/50 mb-[8px]">{t('contact.fields.name')}</label>
-                      <input required type="text" className="w-full bg-white border border-ink/10 p-[12px] text-[14px] font-sans text-ink focus:outline-none focus:border-gold transition-colors" />
+                      <label htmlFor="contact-name" className="block font-mono text-[9px] uppercase tracking-[2px] text-ink/50 mb-[8px]">{t('contact.fields.name')}</label>
+                      <input
+                        id="contact-name"
+                        name="name"
+                        required
+                        type="text"
+                        value={name}
+                        onChange={(e) => {
+                          setName(e.target.value);
+                          clearErrorOnEdit();
+                        }}
+                        className="w-full bg-white border border-ink/10 p-[12px] text-[14px] font-sans text-ink focus:outline-none focus:border-gold transition-colors"
+                      />
                     </div>
                     <div>
-                      <label className="block font-mono text-[9px] uppercase tracking-[2px] text-ink/50 mb-[8px]">{t('contact.fields.email')}</label>
-                      <input required type="email" className="w-full bg-white border border-ink/10 p-[12px] text-[14px] font-sans text-ink focus:outline-none focus:border-gold transition-colors" />
+                      <label htmlFor="contact-email" className="block font-mono text-[9px] uppercase tracking-[2px] text-ink/50 mb-[8px]">{t('contact.fields.email')}</label>
+                      <input
+                        id="contact-email"
+                        name="email"
+                        required
+                        type="email"
+                        value={email}
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          clearErrorOnEdit();
+                        }}
+                        className="w-full bg-white border border-ink/10 p-[12px] text-[14px] font-sans text-ink focus:outline-none focus:border-gold transition-colors"
+                      />
                     </div>
                   </div>
                   <div>
-                    <label className="block font-mono text-[9px] uppercase tracking-[2px] text-ink/50 mb-[8px]">{t('contact.fields.message')}</label>
-                    <textarea required rows={4} className="w-full bg-white border border-ink/10 p-[12px] text-[14px] font-sans text-ink resize-none focus:outline-none focus:border-gold transition-colors"></textarea>
+                    <label htmlFor="contact-message" className="block font-mono text-[9px] uppercase tracking-[2px] text-ink/50 mb-[8px]">{t('contact.fields.message')}</label>
+                    <textarea
+                      id="contact-message"
+                      name="message"
+                      required
+                      rows={4}
+                      value={message}
+                      onChange={(e) => {
+                        setMessage(e.target.value);
+                        clearErrorOnEdit();
+                      }}
+                      className="w-full bg-white border border-ink/10 p-[12px] text-[14px] font-sans text-ink resize-none focus:outline-none focus:border-gold transition-colors"
+                    ></textarea>
                   </div>
+                  {formStatus === 'error' && errorMessage && (
+                    <div
+                      role="alert"
+                      className="border border-red-300 bg-red-50 px-[16px] py-[12px] text-red-900"
+                    >
+                      <div className="font-mono text-[10px] uppercase tracking-[2px] font-semibold mb-[4px]">
+                        {t('contact.errorTitle')}
+                      </div>
+                      <p className="text-[13px] leading-relaxed">{errorMessage}</p>
+                    </div>
+                  )}
                   <button
                     disabled={formStatus === 'submitting'}
                     type="submit"
